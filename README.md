@@ -1,15 +1,15 @@
 # Vox ITSM
 
-Enterprise ITSM/ESM platform under active development.
+[English](README.md) | [Русский](README.ru.md)
 
-**Product benchmark:**
+Enterprise ITSM/ESM platform under active development.
 
 > **Vox ITSM = ServiceNow depth + JSM usability + Naumen enterprise practicality.**
 
-The objective is not to clone any proprietary product. Vox ITSM must use an original architecture and UX while matching or exceeding the useful qualities of those reference points:
+This benchmark defines the product direction. Vox ITSM is not intended to clone any proprietary product; it uses an original architecture and UX while targeting:
 
-- **ServiceNow depth** — platform core, CMDB, workflow, automation, metadata, service catalog, governance, reporting, extensibility, integrations and enterprise administration;
-- **Jira Service Management usability** — fast operator workflows, strong queues and triage, keyboard productivity, clean information hierarchy, collaboration and low-friction daily work;
+- **ServiceNow depth** — platform core, CMDB, workflow, automation, metadata, catalog, governance, reporting, extensibility and enterprise administration;
+- **Jira Service Management usability** — fast operator workflows, strong queues and triage, keyboard productivity, clear information hierarchy and low-friction daily work;
 - **Naumen enterprise practicality** — configurable enterprise processes, strong localization, realistic corporate deployment, directory/integration support and practical administration.
 
 The target is a **fully operational production-grade enterprise ITSM/ESM platform**, not an MVP, demo or ticket tracker.
@@ -18,43 +18,47 @@ The target is a **fully operational production-grade enterprise ITSM/ESM platfor
 
 ## Current status
 
-**Status date:** 2026-08-22
+**Status date:** 2026-09-11
 
-The backend/platform foundation already contains substantial live functionality, but the current frontend must be treated as a **POC / design and interaction reference**, not as the final production UI.
+The backend/platform foundation contains substantial live functionality. The current frontend is explicitly treated as a **POC / design and interaction reference**, not as the final production UI.
 
-Existing useful frontend ideas and components may be retained, but no current screen, component or interaction is a compatibility constraint if it prevents the target product quality.
+As of this status date:
 
-A reasonable current characterization is:
+- the latest implementation milestone in `main` is production-depth wave15 (PR #19);
+- the master product roadmap is defined in Issue #23;
+- Stage 0 runtime work in Issue #20 remains the first unresolved blocker;
+- Stage 1 identity (#22), Stage 1.5 frontend foundation (#34) and later product stages are defined but must follow the dependency gates in #23;
+- no later stage should be considered started merely because its issue is open.
 
-- backend/platform: advanced foundation under production hardening;
-- frontend: POC with broad functional coverage;
-- full product: pre-production / integration-stage;
-- production readiness: not yet achieved.
+Current characterization:
+
+- **backend/platform:** advanced foundation under production hardening;
+- **frontend:** POC with broad functional coverage;
+- **full product:** pre-production / integration stage;
+- **production readiness:** not yet achieved.
 
 ## Target product structure
 
-Vox ITSM is being developed as three distinct user experiences sharing one design system and platform core:
+Vox ITSM is being developed as three distinct experiences sharing one design system and platform core:
 
 ```text
 Vox ITSM
 ├── Operator Workspace
 │   └── dense, fast, keyboard-oriented, configurable
-│
 ├── User Portal
 │   └── simple, friendly, branded, mobile-friendly
-│
 └── Administration Studio
     └── powerful, safe, discoverable, no-code where practical
 ```
 
 ### Operator Workspace
 
-The main Service Desk workspace must optimize daily operator productivity:
+The Service Desk workspace must optimize operator productivity:
 
 - queues and saved views;
 - fast triage;
 - keyboard-first workflows;
-- split-pane/list/detail modes;
+- list/split-pane/detail modes;
 - configurable columns and filters;
 - SLA prioritization;
 - activity timeline;
@@ -64,45 +68,45 @@ The main Service Desk workspace must optimize daily operator productivity:
 
 ### User Portal
 
-The requester-facing portal must behave like a modern digital product rather than an internal IT form:
+The requester portal must feel like a modern digital product rather than an internal IT form:
 
 - service catalog;
 - knowledge search;
 - request tracking;
 - approvals;
 - comments and attachments;
-- mobile/responsive UX;
+- responsive/mobile UX;
 - organization branding;
 - localization;
 - business-friendly language.
 
 ### Administration Studio
 
-Platform administration must not require editing SQL, source code or repository files for normal operations.
+Normal platform administration must not require source-code or SQL changes.
 
 The target includes live administration of:
 
-- users / identity mappings / roles;
+- users, identity mappings, groups and roles;
 - services and catalog;
-- metadata / objects / fields;
+- metadata, objects and fields;
 - forms;
 - workflows;
-- SLA / OLA / calendars;
+- SLA / OLA / business calendars;
 - queues and assignment rules;
 - automation;
-- notifications;
-- dictionaries;
-- CMDB classes and relations;
+- notification templates and channels;
+- dictionaries/reference data;
+- CMDB classes and relationships;
 - integrations;
-- branding and localization;
-- system/security settings;
+- branding/localization;
+- security/system settings;
 - audit and configuration history.
 
 ## Architecture
 
 The platform is a **Java 25 / Spring Boot modular monolith** with a **React + TypeScript** web client.
 
-Core architectural rules:
+Core rules:
 
 - modular monolith first;
 - PostgreSQL as transactional source of truth;
@@ -148,13 +152,13 @@ The backend already contains substantial foundations for:
 - audit trail;
 - transactional outbox;
 - PostgreSQL-backed notifications;
-- search abstraction with OpenSearch support;
-- attachment storage abstraction with S3-compatible support;
+- OpenSearch-backed search abstraction;
+- S3-compatible attachment storage abstraction;
 - AI Gateway / Copilot boundary;
 - OpenAPI;
 - health/actuator endpoints.
 
-PR #19 (`production depth wave15`) is merged into `main` and added, among other things:
+PR #19 (`production depth wave15`) added, among other things:
 
 - PostgreSQL-backed notifications;
 - live audit API;
@@ -173,82 +177,59 @@ PR #19 (`production depth wave15`) is merged into `main` and added, among other 
 - stronger attachment content-signature checks;
 - expanded Flyway migrations and permissions.
 
-These capabilities are part of `main`, but release acceptance requires full live-stack verification.
+These capabilities are in `main`, but release acceptance requires live full-stack verification.
 
 ## Current major gaps
 
-The largest remaining gaps are not a lack of screens. They are productization, integration and production proof:
+The primary remaining gaps are productization and production proof rather than screen count:
 
-- full one-command Docker runtime;
+- unified one-command Docker runtime;
 - mandatory self-hosted live CI;
 - production identity and AD/LDAP federation;
 - production frontend architecture and design system;
-- complete live Service Desk operator flow;
+- complete live Service Desk operator experience;
 - polished User Portal and Service Catalog;
 - full no-code Administration Studio;
-- CMDB/Asset enterprise depth;
+- enterprise CMDB/Asset depth;
 - advanced Problem/Change/CAB/Knowledge governance;
 - integration framework and production connectors;
 - white-label/rebranding;
-- reporting/observability/backup/performance;
-- security/HA/release qualification.
+- reporting, observability, backup/restore and performance qualification;
+- security, HA and final release qualification.
 
 ## Master roadmap
 
-The authoritative product roadmap is **Issue #23**:
+The authoritative roadmap is **Issue #23**:
 
 **`[MASTER ROADMAP] Vox ITSM — ServiceNow depth + JSM usability + Naumen enterprise practicality`**
 
-Later issues must not be started merely because they are open. The execution order and dependency gates in #23 are authoritative.
+Its dependency gates and execution order are authoritative.
 
-## Mandatory execution order
+### Mandatory execution order
 
-### Wave A — platform foundation
+```text
+#20  Runtime Foundation
+  ↓
+#22  Production Identity  +  #34 Frontend Product Foundation
+  ↓
+#24  Service Desk Core
+  ↓
+#25  User Portal + Service Catalog  +  #26 Administration Studio
+  ↓
+#27  CMDB + Asset Management  +  #28 Advanced ITSM
+  ↓
+#29  Enterprise Integration Hub
+  ↓
+#30  Branding + Productization
+  ↓
+#31  Analytics + Operations
+  ↓
+#33  Security + HA + Release Qualification
+  ↓
+#21  Final production-readiness gate
+```
 
-1. **#20 — Stage 0: Runtime Foundation**
-   - complete Docker Compose runtime;
-   - backend + frontend + infrastructure in one project;
-   - Compose DNS instead of `host.docker.internal`;
-   - health/readiness;
-   - clean Flyway install;
-   - persistence verification;
-   - mandatory live CI on self-hosted GitHub Actions runners.
-
-2. After #20 is sufficiently stable, run in parallel:
-   - **#22 — Stage 1: Production Identity**;
-   - **#34 — Stage 1.5: Frontend Product Foundation**.
-
-### Wave B — core product
-
-3. **#24 — Stage 2: Service Desk Core**.
-
-4. Once #24 is structurally stable, run in parallel:
-   - **#25 — Stage 3: User Portal + Service Catalog**;
-   - **#26 — Stage 4: Administration Studio**.
-
-### Wave C — enterprise ITSM depth
-
-5. After the admin/configuration foundation is stable, run in parallel:
-   - **#27 — Stage 5: CMDB + Asset Management**;
-   - **#28 — Stage 6: Advanced ITSM — Problem, Change/CAB, Knowledge**.
-
-### Wave D — ecosystem and productization
-
-6. **#29 — Stage 7: Enterprise Integration Hub**.
-
-7. **#30 — Stage 8: Branding + Productization** may overlap late Stage 7 work when scopes do not conflict.
-
-### Wave E — operations and intelligence
-
-8. **#31 — Stage 9: Analytics + Operations**.
-
-9. **#32 — Stage 10: AI Copilot + Intelligent Automation** only after deterministic platform behavior is trustworthy. AI does not block the first production release unless explicitly included in release scope.
-
-### Wave F — production qualification
-
-10. **#33 — Stage 11: Security + HA + Release Qualification**.
-
-11. **#21 — final production-readiness gate** is closed last.
+`#32` AI/Copilot starts only after the deterministic core is trustworthy and does not block the first production release unless explicitly included in release scope.
 
 ## Stage issues
 
@@ -268,13 +249,11 @@ Later issues must not be started merely because they are open. The execution ord
 | #32 | 10 | Governed AI Copilot and intelligent automation |
 | #33 | 11 | Security, HA, DR and final release qualification |
 | #21 | Final gate | Production-readiness acceptance and evidence |
-| #23 | Master | Product benchmark, execution order and roadmap |
+| #23 | Master | Product benchmark, dependency gates and execution order |
 
 ## Enterprise identity target
 
-Authentication must use Keycloak/OIDC as the identity boundary.
-
-Target architecture:
+Authentication uses Keycloak/OIDC as the identity boundary:
 
 ```text
 Active Directory / LDAP / Entra ID / external IdP
@@ -286,25 +265,25 @@ Active Directory / LDAP / Entra ID / external IdP
                   ITSM RBAC
 ```
 
-Required production capabilities include:
+Production requirements include:
 
 - AD/LDAP federation over LDAPS;
-- deterministic user and group mapping;
+- deterministic user/group mapping;
 - AD group → ITSM role mapping;
 - MFA for privileged roles;
 - strict JWT issuer/audience/expiry validation;
 - production Keycloak with persistent storage;
 - no demo credentials or fixed secrets;
 - break-glass administrator procedure;
-- audited identity/role changes.
+- audited identity and role changes.
 
 ## Enterprise integration target
 
 Vox ITSM must not accumulate hard-coded point-to-point integrations.
 
-Stage #29 builds a first-class Integration Hub with stable connector contracts, retries, idempotency, mapping, execution history, diagnostics and secure secret handling.
+Stage #29 builds a first-class Integration Hub with stable connector contracts, retries, idempotency, field mapping, execution history, diagnostics and secure secret handling.
 
-Mandatory integration directions include:
+Target integration directions include:
 
 - Active Directory / LDAP;
 - 1C;
@@ -314,11 +293,11 @@ Mandatory integration directions include:
 - monitoring/event sources such as Zabbix/Prometheus-class systems;
 - extensibility for Teams, Telegram, Slack, telephony and other enterprise systems.
 
-Customer-specific schemas must be configured through mapping rather than embedded into the platform domain model.
+Customer-specific schemas must be configured through mappings rather than embedded into the platform domain model.
 
 ## Branding and white-label target
 
-The platform must support rebranding without rebuilding frontend images.
+Rebranding must work without rebuilding frontend images.
 
 Target configuration includes:
 
@@ -337,15 +316,15 @@ The same central design-token source must feed Operator Workspace, User Portal a
 
 ## Running the project today
 
-The current repository does **not yet** provide the final verified one-command production-shaped runtime.
+The repository does **not yet** provide the final verified one-command production-shaped runtime.
 
-Infrastructure can currently be started from the repository root with:
+Current infrastructure can be started from the repository root with:
 
 ```bash
 docker compose up -d
 ```
 
-Do not treat separately built `vox-itsm-backend-check` and `vox-itsm-frontend-check` containers as a complete ITSM deployment.
+Do not treat separately built `vox-itsm-backend-check` and `vox-itsm-frontend-check` containers as a complete deployment.
 
 If backend fails with an error similar to:
 
@@ -354,9 +333,9 @@ Connection to host.docker.internal:15432 refused
 SQL State: 08001
 ```
 
-this indicates stale deployment configuration. The target Compose runtime must use service DNS such as `postgres:5432` for internal communication.
+that is stale deployment configuration. The target Compose runtime must use internal service DNS such as `postgres:5432`.
 
-Issue #20 owns completion of the final runtime path:
+Issue #20 owns completion of the target runtime path:
 
 ```bash
 docker compose up -d --build
@@ -364,9 +343,9 @@ docker compose up -d --build
 
 ## CI and testing
 
-Current CI provides useful fast feedback, including backend tests, frontend type checking/build and mock-mode Playwright smoke.
+Current CI provides fast feedback through backend tests, frontend type checking/build and mock-mode Playwright smoke.
 
-That is not sufficient for release qualification.
+This is not sufficient for release qualification.
 
 The target release pipeline requires mandatory **live full-stack E2E on self-hosted GitHub Actions runners** with Docker Engine and Docker Compose v2.
 
@@ -411,7 +390,7 @@ Vox ITSM must not be described as production-ready until:
 
 - #20 is closed with full runtime evidence;
 - required roadmap stages for the release are closed;
-- AD/enterprise identity is production-qualified;
+- enterprise identity/AD is production-qualified;
 - Service Desk and User Portal work end to end in live mode;
 - administrators can configure release-critical behavior without source-code/SQL edits;
 - production-critical integrations are proven;
@@ -421,8 +400,8 @@ Vox ITSM must not be described as production-ready until:
 - performance and capacity assumptions are documented;
 - browser/accessibility acceptance passes;
 - mandatory self-hosted live CI is green;
-- Issue #33 qualification passes;
-- Issue #21 is closed against a specific tested release commit.
+- #33 qualification passes;
+- #21 is closed against a specific tested release commit.
 
 ## Repository structure
 
@@ -436,14 +415,13 @@ ITSM/
 ├── docker-compose.yml
 ├── AGENTS.md
 ├── INSTRUCTIONS.md
-└── README.md
+├── README.md
+└── README.ru.md
 ```
 
 ## Key project references
 
-Start with:
-
-- **#23** — master product roadmap and mandatory execution order;
+- **#23** — master roadmap and mandatory execution order;
 - **#20** — full Docker runtime blocker;
 - **#22** — production identity / AD / MFA;
 - **#34** — frontend production foundation;
@@ -461,37 +439,19 @@ Start with:
 - `docs/ops/` — runtime/operations documentation;
 - `docs/ux/` — UX/design material.
 
-## Development priority
+## Immediate priority
 
-The immediate priority is not adding more superficial screens.
+The next implementation target is **Issue #20**.
 
-The project must now convert existing breadth into a deployable, persistent, secure, configurable, integrable and pleasant enterprise product.
+Do not expand product surface before the runtime foundation is proven. The immediate sequence is:
 
-The first implementation sequence is therefore:
-
-```text
-#20
- ↓
-#22 + #34
- ↓
-#24
- ↓
-#25 + #26
- ↓
-#27 + #28
- ↓
-#29
- ↓
-#30
- ↓
-#31
- ↓
-#33
- ↓
-#21
-```
-
-`#32` AI/Copilot enters only after the deterministic core is stable enough to trust.
+1. complete backend + frontend + infrastructure in one Compose project;
+2. replace host-based service communication with Compose DNS;
+3. add health/readiness and dependency ordering;
+4. prove clean Flyway startup and restart persistence;
+5. run a real live smoke flow;
+6. make full-stack live CI mandatory on self-hosted runners;
+7. attach exact acceptance evidence and close #20 only after all criteria pass.
 
 ## Final target
 
@@ -510,4 +470,4 @@ The intended result is a platform that is:
 - recoverable;
 - configurable without constant development work.
 
-**Vox ITSM = ServiceNow depth + JSM usability + Naumen enterprise practicality.**
+> **Vox ITSM = ServiceNow depth + JSM usability + Naumen enterprise practicality.**
